@@ -49,7 +49,7 @@ public class FlutterDynamicIconPlusPlugin: NSObject, FlutterPlugin {
                             code: "Failed to set icon: \(errorReason)",
                             message: errorReason,
                             details: nil))
-                } finally: {
+                } finallyBlock: {
                     result(nil)
                 }
             }
@@ -81,7 +81,7 @@ public class FlutterDynamicIconPlusPlugin: NSObject, FlutterPlugin {
                                         code: "Failed to set batch icon number",
                                         message: errorReason,
                                         details: nil))
-                            } finally: {
+                            } finallyBlock: {
                                 result(nil)
                             }
                         }
@@ -101,7 +101,7 @@ public class FlutterDynamicIconPlusPlugin: NSObject, FlutterPlugin {
                                         code: "Failed to set icon",
                                         message: errorReason,
                                         details: nil))
-                            } finally: {
+                            } finallyBlock: {
                                 result(nil)
                             }
                         }
@@ -131,7 +131,7 @@ public class FlutterDynamicIconPlusPlugin: NSObject, FlutterPlugin {
                             code: "Failed to set batch icon number",
                             message: errorReason,
                             details: nil))
-                } finally : {
+                } finallyBlock: {
                     result(nil)
                 }
             }
