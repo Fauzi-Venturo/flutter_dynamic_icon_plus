@@ -27,31 +27,31 @@ public class FlutterDynamicIconPlusPlugin: NSObject, FlutterPlugin {
             }
         case MethodNames.setAlternateIconName:
             if #available(iOS 10.3, *){
-                SwiftTryCatch.try {
+                SwiftTryCatch.try({
                     let args = call.arguments as! [String: Any]
                     var iconName = args[Arguments.iconName]
                     let isSilent = args[Arguments.isSilent]
-                    
+
                     if (iconName == nil) {
                         iconName = nil
                     }
-                    
+
                     if let isSilent = isSilent as? Bool, isSilent {
                         self.setIconWithoutAlert(iconName as? String, result: result)
                     } else {
                         self.setIconWithAlert(iconName as? String, result: result)
                     }
-                } catch: { (exception) in
-                    let errorReason = exception?.reason ?? "Unknown Error setAlternateIconName"
+                }, catch: { (exception) in
+                    let errorReason = exception.reason ?? "Unknown Error setAlternateIconName"
                     print("\(errorReason)")
                     result(
                         FlutterError(
                             code: "Failed to set icon: \(errorReason)",
                             message: errorReason,
                             details: nil))
-                } finallyBlock: {
+                }, finally: {
                     result(nil)
-                }
+                })
             }
             else {
                 result(FlutterError(code: "Unavailable", message: "Method setAlternateIconName unsupported on iOS version < 10.3", details: nil))
@@ -69,41 +69,41 @@ public class FlutterDynamicIconPlusPlugin: NSObject, FlutterPlugin {
                 if #available(iOS 10.0, *) {
                     UNUserNotificationCenter.current().requestAuthorization(options: .badge) { granted, error in
                         if granted {
-                            SwiftTryCatch.try {
+                            SwiftTryCatch.try({
                                 let batchIconNumber = (args[Arguments.batchIconNumber] as? NSNumber)?.intValue ?? 0
                                 UIApplication.shared.applicationIconBadgeNumber = batchIconNumber
                                 result(nil)
-                            } catch: { (exception) in
-                                let errorReason = exception?.reason ?? "Unknown Error setApplicationIconBadgNumber"
+                            }, catch: { (exception) in
+                                let errorReason = exception.reason ?? "Unknown Error setApplicationIconBadgNumber"
                                 print("\(errorReason)")
                                 result(
                                     FlutterError(
                                         code: "Failed to set batch icon number",
                                         message: errorReason,
                                         details: nil))
-                            } finallyBlock: {
+                            }, finally: {
                                 result(nil)
-                            }
+                            })
                         }
                         else {
-                            SwiftTryCatch.try {
+                            SwiftTryCatch.try({
                                 UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) {
                                     (granted, error) in
                                     let batchIconNumber = (args[Arguments.batchIconNumber] as? NSNumber)?.intValue ?? 0
                                     UIApplication.shared.applicationIconBadgeNumber = batchIconNumber
                                     result(nil)
                                 }
-                            } catch: { (exception) in
-                                let errorReason = exception?.reason ?? "Unknown Error setApplicationIconBadgeNumber"
+                            }, catch: { (exception) in
+                                let errorReason = exception.reason ?? "Unknown Error setApplicationIconBadgeNumber"
                                 print("\(errorReason)")
                                 result(
                                     FlutterError(
                                         code: "Failed to set icon",
                                         message: errorReason,
                                         details: nil))
-                            } finallyBlock: {
+                            }, finally: {
                                 result(nil)
-                            }
+                            })
                         }
                     }
                 }
@@ -116,24 +116,24 @@ public class FlutterDynamicIconPlusPlugin: NSObject, FlutterPlugin {
                 }
             }
             else {
-                SwiftTryCatch.try {
+                SwiftTryCatch.try({
                     let notificationSettings = UIUserNotificationSettings(types: .badge, categories: nil)
-                    
+
                     UIApplication.shared.registerUserNotificationSettings(notificationSettings)
                     let batchIconNumber = (args[Arguments.batchIconNumber] as? NSNumber)?.intValue ?? 0
                     UIApplication.shared.applicationIconBadgeNumber = batchIconNumber
                     result(nil)
-                } catch: { (exception) in
-                    let errorReason = exception?.reason ?? "Unknown Error setApplicationIconBadgeNumber"
+                }, catch: { (exception) in
+                    let errorReason = exception.reason ?? "Unknown Error setApplicationIconBadgeNumber"
                     print(errorReason)
                     result(
                         FlutterError(
                             code: "Failed to set batch icon number",
                             message: errorReason,
                             details: nil))
-                } finallyBlock: {
+                }, finally: {
                     result(nil)
-                }
+                })
             }
         default:
             result(FlutterMethodNotImplemented)
